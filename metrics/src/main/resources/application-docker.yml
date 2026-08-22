@@ -1,0 +1,4 @@
+# Activated together with dev or prod when running inside Docker
+spring:
+  kafka:
+    bootstrap-servers: kafka:9092

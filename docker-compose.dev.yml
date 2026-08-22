@@ -1,0 +1,42 @@
+# Development overrides
+# - Exposes ports to the host
+# - Uses Spring profile "dev,docker"
+# - Optional volume mounts for live code changes (uncomment if desired)
+
+services:
+  frontend:
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_URL=http://localhost:8080
+
+  backend:
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev,docker
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/${POSTGRES_DB:-appdb}
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER:-appuser}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD:-secret}
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - METRICS_SERVICE_URL=http://metrics:8081
+    # Uncomment for live reload of Java sources (requires a dev-oriented entrypoint)
+    # volumes:
+    #   - ./backend/src:/app/src
+
+  metrics:
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev,docker
+      - SERVER_PORT=8081
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+
+  postgres:
+    ports:
+      - "5433:5432"   # 5433 on host to avoid conflict with local Postgres
+
+  kafka:
+    ports:
+      - "9092:9092"
+      - "29092:29092"

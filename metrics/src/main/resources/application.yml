@@ -1,0 +1,25 @@
+# Common configuration
+server:
+  port: 8081
+
+spring:
+  application:
+    name: metrics
+  kafka:
+    consumer:
+      group-id: metrics-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    tags:
+      application: metrics-service

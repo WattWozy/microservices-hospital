@@ -1,0 +1,14 @@
+# Development profile
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.example.metrics: DEBUG

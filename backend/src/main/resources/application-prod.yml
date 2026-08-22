@@ -1,0 +1,22 @@
+# Production profile
+spring:
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate          # never auto-change schema in prod
+  kafka:
+    # bootstrap-servers comes from environment variable in compose
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus   # tighter exposure
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: WARN
+    com.example.backend: INFO

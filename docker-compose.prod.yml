@@ -1,0 +1,61 @@
+# Production-like overrides
+# - No host port exposure for internal services (only frontend + necessary ports)
+# - Spring profile "prod,docker"
+# - Restart policies + resource limits
+# - No source volume mounts (immutable images)
+
+services:
+  frontend:
+    ports:
+      - "80:80"          # typical production port
+    restart: always
+    environment:
+      - VITE_API_URL=${PUBLIC_API_URL:-http://localhost:8080}
+
+  backend:
+    # No host port by default – put behind a reverse proxy / gateway in real prod
+    # ports:
+    #   - "8080:8080"
+    restart: always
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod,docker
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/${POSTGRES_DB:-appdb}
+      - SPRING_DATASOURCE_USERNAME=${POSTGRES_USER:-appuser}
+      - SPRING_DATASOURCE_PASSWORD=${POSTGRES_PASSWORD}
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - METRICS_SERVICE_URL=http://metrics:8081
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+
+  metrics:
+    restart: always
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod,docker
+      - SERVER_PORT=8081
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+
+  postgres:
+    # Prefer not exposing DB to the host in production
+    restart: always
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  kafka:
+    restart: always
+    deploy:
+      resources:
+        limits:
+          memory: 1G

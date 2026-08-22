@@ -1,0 +1,21 @@
+# Development profile
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/appdb
+    username: appuser
+    password: secret
+  jpa:
+    show-sql: true
+  kafka:
+    bootstrap-servers: localhost:9092
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.example.backend: DEBUG
+    org.springframework.kafka: INFO

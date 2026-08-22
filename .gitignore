@@ -1,0 +1,22 @@
+# Build
+**/target/
+**/node_modules/
+**/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env / secrets (keep examples, ignore real ones if you create them)
+.env
+.env.local
+*.local
+
+# Logs
+*.log
