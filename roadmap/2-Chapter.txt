@@ -1,1 +1,19 @@
 Starting the backend
+
+-> Think Clean Architecture: 
+    - define domain: 
+    - define adapters
+    - define ports
+    - define usecases
+
+-> Domain defines: 
+    vocabulary: model/Doctor & model/Patient
+    business logic: port/in/<EntityUsecase> & port/out/<EntityRepository>
+
+-> Application: 
+    implements the business logic: application/useCase/<EntityService>
+    takes in a qualifying interface implementation
+
+-> Adapters: 
+    implement the inbound communication
+    implement the outbound communication

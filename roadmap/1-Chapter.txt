@@ -17,4 +17,13 @@ Kafka 2: "29092:29092"
 run a "$> Docker compose up --build" for refreshing the code. 
 run a "$> Docker compose down" for shutting down the whole project. 
 
+-> create a dev and a prod instance. 
+adapt the docker compose to have a common, a .dev and a .prod config files. 
+.env.dev
+.env.prod
+    DEV BUILD: 
+    docker compose -f docker-compose.yml -f docker-compose.dev.yml --env-file .env.dev up --build
+    PROD BUILD: 
+    docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env.prod up --build
+
 -> run and see them run
