@@ -1,14 +1,14 @@
 package com.example.backend.adapter.in.web;
 
+import java.util.Map;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.Map;
 
 @RestController
 public class HealthController {
 
-    @GetMapping("/api/hello")
+    @GetMapping("/api/health")
     public Map<String, String> hello() {
         return Map.of(
                 "service", "backend",

@@ -1,1 +1,14 @@
 Starting the frontend
+
+-> windows 98 brutalist but modern 
+
+-> shooting towards the backend's apis
+
+-> Try creating a new patient and a new doctor
+for this we also need a way to inspect the postgres db. 
+we have also a confirmation message for saving patients and doctors.
+
+-> Try retrieving them
+
+
+-> 
